@@ -1,0 +1,40 @@
+[2026-01-08T21:09:44.550+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: fire_detection_pipeline.store_predictions_neondb manual__2026-01-08T21:03:51.657752+00:00 [queued]>
+[2026-01-08T21:09:44.560+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: fire_detection_pipeline.store_predictions_neondb manual__2026-01-08T21:03:51.657752+00:00 [queued]>
+[2026-01-08T21:09:44.561+0000] {taskinstance.py:2170} INFO - Starting attempt 2 of 2
+[2026-01-08T21:09:44.573+0000] {taskinstance.py:2191} INFO - Executing <Task(PythonOperator): store_predictions_neondb> on 2026-01-08 21:03:51.657752+00:00
+[2026-01-08T21:09:44.581+0000] {standard_task_runner.py:60} INFO - Started process 594 to run task
+[2026-01-08T21:09:44.585+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'fire_detection_pipeline', 'store_predictions_neondb', 'manual__2026-01-08T21:03:51.657752+00:00', '--job-id', '11', '--raw', '--subdir', 'DAGS_FOLDER/fire_detection_dag.py', '--cfg-path', '/tmp/tmp0tqzzn_r']
+[2026-01-08T21:09:44.589+0000] {standard_task_runner.py:88} INFO - Job 11: Subtask store_predictions_neondb
+[2026-01-08T21:09:44.657+0000] {task_command.py:423} INFO - Running <TaskInstance: fire_detection_pipeline.store_predictions_neondb manual__2026-01-08T21:03:51.657752+00:00 [running]> on host 5e10e9e30157
+[2026-01-08T21:09:44.731+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='fire_detection_pipeline' AIRFLOW_CTX_TASK_ID='store_predictions_neondb' AIRFLOW_CTX_EXECUTION_DATE='2026-01-08T21:03:51.657752+00:00' AIRFLOW_CTX_TRY_NUMBER='2' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-01-08T21:03:51.657752+00:00'
+[2026-01-08T21:09:44.744+0000] {crypto.py:82} WARNING - empty cryptography key - values will not be stored encrypted.
+[2026-01-08T21:09:44.745+0000] {base.py:83} INFO - Using connection ID 'neondb' for task execution.
+[2026-01-08T21:09:45.294+0000] {sql.py:450} INFO - Running statement: 
+            INSERT INTO predictions (image_name, fire_detected)
+            VALUES (%s, %s)
+            , parameters: ('istockphoto-1442416042-1024x1024.jpg', False)
+[2026-01-08T21:09:45.331+0000] {taskinstance.py:2698} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.10/site-packages/airflow/models/taskinstance.py", line 433, in _execute_task
+    result = execute_callable(context=context, **execute_callable_kwargs)
+  File "/home/airflow/.local/lib/python3.10/site-packages/airflow/operators/python.py", line 199, in execute
+    return_value = self.execute_callable()
+  File "/home/airflow/.local/lib/python3.10/site-packages/airflow/operators/python.py", line 216, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+  File "/opt/airflow/dags/fire_detection_dag.py", line 118, in store_predictions_neondb
+    hook.run(
+  File "/home/airflow/.local/lib/python3.10/site-packages/airflow/providers/common/sql/hooks/sql.py", line 398, in run
+    self._run_command(cur, sql_statement, parameters)
+  File "/home/airflow/.local/lib/python3.10/site-packages/airflow/providers/common/sql/hooks/sql.py", line 453, in _run_command
+    cur.execute(sql_statement, parameters)
+psycopg2.errors.UndefinedTable: relation "predictions" does not exist
+LINE 2:             INSERT INTO predictions (image_name, fire_detect...
+                                ^
+
+[2026-01-08T21:09:45.347+0000] {taskinstance.py:1138} INFO - Marking task as FAILED. dag_id=fire_detection_pipeline, task_id=store_predictions_neondb, execution_date=20260108T210351, start_date=20260108T210944, end_date=20260108T210945
+[2026-01-08T21:09:45.362+0000] {standard_task_runner.py:107} ERROR - Failed to execute job 11 for task store_predictions_neondb (relation "predictions" does not exist
+LINE 2:             INSERT INTO predictions (image_name, fire_detect...
+                                ^
+; 594)
+[2026-01-08T21:09:45.404+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 1
+[2026-01-08T21:09:45.420+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check

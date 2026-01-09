@@ -1,0 +1,104 @@
+[2026-01-08T22:45:20.651+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: fire_detection_pipeline.store_predictions_neondb manual__2026-01-08T22:44:30.290508+00:00 [queued]>
+[2026-01-08T22:45:20.662+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: fire_detection_pipeline.store_predictions_neondb manual__2026-01-08T22:44:30.290508+00:00 [queued]>
+[2026-01-08T22:45:20.663+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 2
+[2026-01-08T22:45:20.678+0000] {taskinstance.py:2191} INFO - Executing <Task(PythonOperator): store_predictions_neondb> on 2026-01-08 22:44:30.290508+00:00
+[2026-01-08T22:45:20.693+0000] {standard_task_runner.py:60} INFO - Started process 1544 to run task
+[2026-01-08T22:45:20.698+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'fire_detection_pipeline', 'store_predictions_neondb', 'manual__2026-01-08T22:44:30.290508+00:00', '--job-id', '43', '--raw', '--subdir', 'DAGS_FOLDER/fire_detection_dag.py', '--cfg-path', '/tmp/tmp3nsmx1ct']
+[2026-01-08T22:45:20.702+0000] {standard_task_runner.py:88} INFO - Job 43: Subtask store_predictions_neondb
+[2026-01-08T22:45:20.784+0000] {task_command.py:423} INFO - Running <TaskInstance: fire_detection_pipeline.store_predictions_neondb manual__2026-01-08T22:44:30.290508+00:00 [running]> on host a48d3aa65acb
+[2026-01-08T22:45:20.873+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='fire_detection_pipeline' AIRFLOW_CTX_TASK_ID='store_predictions_neondb' AIRFLOW_CTX_EXECUTION_DATE='2026-01-08T22:44:30.290508+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-01-08T22:44:30.290508+00:00'
+[2026-01-08T22:45:20.887+0000] {crypto.py:82} WARNING - empty cryptography key - values will not be stored encrypted.
+[2026-01-08T22:45:20.888+0000] {base.py:83} INFO - Using connection ID 'neondb' for task execution.
+[2026-01-08T22:45:21.043+0000] {sql.py:450} INFO - Running statement: 
+            INSERT INTO predictions (image_name, fire_detected)
+            VALUES (%s, %s)
+            , parameters: ('istockphoto-1442416042-1024x1024.jpg', False)
+[2026-01-08T22:45:21.085+0000] {sql.py:459} INFO - Rows affected: 1
+[2026-01-08T22:45:21.103+0000] {base.py:83} INFO - Using connection ID 'neondb' for task execution.
+[2026-01-08T22:45:21.232+0000] {sql.py:450} INFO - Running statement: 
+            INSERT INTO predictions (image_name, fire_detected)
+            VALUES (%s, %s)
+            , parameters: ('istockphoto-2185364413-1024x1024.jpg', False)
+[2026-01-08T22:45:21.263+0000] {sql.py:459} INFO - Rows affected: 1
+[2026-01-08T22:45:21.281+0000] {base.py:83} INFO - Using connection ID 'neondb' for task execution.
+[2026-01-08T22:45:21.384+0000] {sql.py:450} INFO - Running statement: 
+            INSERT INTO predictions (image_name, fire_detected)
+            VALUES (%s, %s)
+            , parameters: ('istockphoto-2234924825-1024x1024.jpg', False)
+[2026-01-08T22:45:21.415+0000] {sql.py:459} INFO - Rows affected: 1
+[2026-01-08T22:45:21.433+0000] {base.py:83} INFO - Using connection ID 'neondb' for task execution.
+[2026-01-08T22:45:21.531+0000] {sql.py:450} INFO - Running statement: 
+            INSERT INTO predictions (image_name, fire_detected)
+            VALUES (%s, %s)
+            , parameters: ('istockphoto-483659690-1024x1024.jpg', False)
+[2026-01-08T22:45:21.559+0000] {sql.py:459} INFO - Rows affected: 1
+[2026-01-08T22:45:21.577+0000] {base.py:83} INFO - Using connection ID 'neondb' for task execution.
+[2026-01-08T22:45:21.675+0000] {sql.py:450} INFO - Running statement: 
+            INSERT INTO predictions (image_name, fire_detected)
+            VALUES (%s, %s)
+            , parameters: ('istockphoto-492393892-1024x1024.jpg', False)
+[2026-01-08T22:45:21.706+0000] {sql.py:459} INFO - Rows affected: 1
+[2026-01-08T22:45:21.724+0000] {base.py:83} INFO - Using connection ID 'neondb' for task execution.
+[2026-01-08T22:45:21.819+0000] {sql.py:450} INFO - Running statement: 
+            INSERT INTO predictions (image_name, fire_detected)
+            VALUES (%s, %s)
+            , parameters: ('istockphoto-515865469-1024x1024 (1).jpg', False)
+[2026-01-08T22:45:21.849+0000] {sql.py:459} INFO - Rows affected: 1
+[2026-01-08T22:45:21.868+0000] {base.py:83} INFO - Using connection ID 'neondb' for task execution.
+[2026-01-08T22:45:21.968+0000] {sql.py:450} INFO - Running statement: 
+            INSERT INTO predictions (image_name, fire_detected)
+            VALUES (%s, %s)
+            , parameters: ('istockphoto-515865469-1024x1024.jpg', False)
+[2026-01-08T22:45:22.000+0000] {sql.py:459} INFO - Rows affected: 1
+[2026-01-08T22:45:22.022+0000] {base.py:83} INFO - Using connection ID 'neondb' for task execution.
+[2026-01-08T22:45:22.128+0000] {sql.py:450} INFO - Running statement: 
+            INSERT INTO predictions (image_name, fire_detected)
+            VALUES (%s, %s)
+            , parameters: ('istockphoto-530809657-1024x1024.jpg', False)
+[2026-01-08T22:45:22.164+0000] {sql.py:459} INFO - Rows affected: 1
+[2026-01-08T22:45:22.182+0000] {base.py:83} INFO - Using connection ID 'neondb' for task execution.
+[2026-01-08T22:45:22.283+0000] {sql.py:450} INFO - Running statement: 
+            INSERT INTO predictions (image_name, fire_detected)
+            VALUES (%s, %s)
+            , parameters: ('istockphoto-865855946-1024x1024.jpg', False)
+[2026-01-08T22:45:22.314+0000] {sql.py:459} INFO - Rows affected: 1
+[2026-01-08T22:45:22.330+0000] {base.py:83} INFO - Using connection ID 'neondb' for task execution.
+[2026-01-08T22:45:22.423+0000] {sql.py:450} INFO - Running statement: 
+            INSERT INTO predictions (image_name, fire_detected)
+            VALUES (%s, %s)
+            , parameters: ('istockphoto-894337084-1024x1024.jpg', False)
+[2026-01-08T22:45:22.455+0000] {sql.py:459} INFO - Rows affected: 1
+[2026-01-08T22:45:22.471+0000] {base.py:83} INFO - Using connection ID 'neondb' for task execution.
+[2026-01-08T22:45:22.585+0000] {sql.py:450} INFO - Running statement: 
+            INSERT INTO predictions (image_name, fire_detected)
+            VALUES (%s, %s)
+            , parameters: ('istockphoto-914130990-1024x1024.jpg', False)
+[2026-01-08T22:45:22.614+0000] {sql.py:459} INFO - Rows affected: 1
+[2026-01-08T22:45:22.631+0000] {base.py:83} INFO - Using connection ID 'neondb' for task execution.
+[2026-01-08T22:45:22.727+0000] {sql.py:450} INFO - Running statement: 
+            INSERT INTO predictions (image_name, fire_detected)
+            VALUES (%s, %s)
+            , parameters: ('pexels-bien-agusto-719713845-18375456.jpg', False)
+[2026-01-08T22:45:22.758+0000] {sql.py:459} INFO - Rows affected: 1
+[2026-01-08T22:45:22.774+0000] {base.py:83} INFO - Using connection ID 'neondb' for task execution.
+[2026-01-08T22:45:22.874+0000] {sql.py:450} INFO - Running statement: 
+            INSERT INTO predictions (image_name, fire_detected)
+            VALUES (%s, %s)
+            , parameters: ('pexels-pixabay-53594.jpg', False)
+[2026-01-08T22:45:22.906+0000] {sql.py:459} INFO - Rows affected: 1
+[2026-01-08T22:45:22.924+0000] {base.py:83} INFO - Using connection ID 'neondb' for task execution.
+[2026-01-08T22:45:23.024+0000] {sql.py:450} INFO - Running statement: 
+            INSERT INTO predictions (image_name, fire_detected)
+            VALUES (%s, %s)
+            , parameters: ('pexels-valter-zhara-164968736-17251377.jpg', False)
+[2026-01-08T22:45:23.056+0000] {sql.py:459} INFO - Rows affected: 1
+[2026-01-08T22:45:23.074+0000] {base.py:83} INFO - Using connection ID 'neondb' for task execution.
+[2026-01-08T22:45:23.190+0000] {sql.py:450} INFO - Running statement: 
+            INSERT INTO predictions (image_name, fire_detected)
+            VALUES (%s, %s)
+            , parameters: ('pexels-yndframe-11112151.jpg', False)
+[2026-01-08T22:45:23.230+0000] {sql.py:459} INFO - Rows affected: 1
+[2026-01-08T22:45:23.247+0000] {python.py:201} INFO - Done. Returned value was: None
+[2026-01-08T22:45:23.261+0000] {taskinstance.py:1138} INFO - Marking task as SUCCESS. dag_id=fire_detection_pipeline, task_id=store_predictions_neondb, execution_date=20260108T224430, start_date=20260108T224520, end_date=20260108T224523
+[2026-01-08T22:45:23.321+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2026-01-08T22:45:23.341+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check

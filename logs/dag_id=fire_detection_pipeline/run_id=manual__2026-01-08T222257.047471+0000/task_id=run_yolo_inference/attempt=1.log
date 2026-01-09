@@ -1,0 +1,34 @@
+[2026-01-08T22:23:10.700+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: fire_detection_pipeline.run_yolo_inference manual__2026-01-08T22:22:57.047471+00:00 [queued]>
+[2026-01-08T22:23:10.707+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: fire_detection_pipeline.run_yolo_inference manual__2026-01-08T22:22:57.047471+00:00 [queued]>
+[2026-01-08T22:23:10.708+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 2
+[2026-01-08T22:23:10.721+0000] {taskinstance.py:2191} INFO - Executing <Task(PythonOperator): run_yolo_inference> on 2026-01-08 22:22:57.047471+00:00
+[2026-01-08T22:23:10.729+0000] {standard_task_runner.py:60} INFO - Started process 945 to run task
+[2026-01-08T22:23:10.732+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'fire_detection_pipeline', 'run_yolo_inference', 'manual__2026-01-08T22:22:57.047471+00:00', '--job-id', '34', '--raw', '--subdir', 'DAGS_FOLDER/fire_detection_dag.py', '--cfg-path', '/tmp/tmpg9tn84xj']
+[2026-01-08T22:23:10.736+0000] {standard_task_runner.py:88} INFO - Job 34: Subtask run_yolo_inference
+[2026-01-08T22:23:10.806+0000] {task_command.py:423} INFO - Running <TaskInstance: fire_detection_pipeline.run_yolo_inference manual__2026-01-08T22:22:57.047471+00:00 [running]> on host a48d3aa65acb
+[2026-01-08T22:23:10.889+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='fire_detection_pipeline' AIRFLOW_CTX_TASK_ID='run_yolo_inference' AIRFLOW_CTX_EXECUTION_DATE='2026-01-08T22:22:57.047471+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-01-08T22:22:57.047471+00:00'
+[2026-01-08T22:23:13.084+0000] {credentials.py:1147} INFO - Found credentials in environment variables.
+[2026-01-08T22:23:13.255+0000] {logging_mixin.py:188} WARNING - Downloading artifacts:   0%|          | 0/1 [00:00<?, ?it/s]
+[2026-01-08T22:23:14.074+0000] {logging_mixin.py:188} WARNING - Downloading artifacts: 100%|##########| 1/1 [00:00<00:00,  1.22it/s]
+[2026-01-08T22:23:14.075+0000] {logging_mixin.py:188} WARNING - Downloading artifacts: 100%|##########| 1/1 [00:00<00:00,  1.22it/s]
+[2026-01-08T22:23:14.076+0000] {logging_mixin.py:188} WARNING - Downloading artifacts: 100%|##########| 1/1 [00:00<00:00,  1.22it/s]
+[2026-01-08T22:23:16.072+0000] {logging_mixin.py:188} INFO - {0: 'fire'}
+[2026-01-08T22:23:16.498+0000] {logging_mixin.py:188} INFO - {0: 'fire'}
+[2026-01-08T22:23:16.963+0000] {logging_mixin.py:188} INFO - {0: 'fire'}
+[2026-01-08T22:23:17.499+0000] {logging_mixin.py:188} INFO - {0: 'fire'}
+[2026-01-08T22:23:17.973+0000] {logging_mixin.py:188} INFO - {0: 'fire'}
+[2026-01-08T22:23:18.462+0000] {logging_mixin.py:188} INFO - {0: 'fire'}
+[2026-01-08T22:23:18.902+0000] {logging_mixin.py:188} INFO - {0: 'fire'}
+[2026-01-08T22:23:19.362+0000] {logging_mixin.py:188} INFO - {0: 'fire'}
+[2026-01-08T22:23:19.815+0000] {logging_mixin.py:188} INFO - {0: 'fire'}
+[2026-01-08T22:23:20.251+0000] {logging_mixin.py:188} INFO - {0: 'fire'}
+[2026-01-08T22:23:20.686+0000] {logging_mixin.py:188} INFO - {0: 'fire'}
+[2026-01-08T22:23:21.099+0000] {logging_mixin.py:188} INFO - {0: 'fire'}
+[2026-01-08T22:23:21.549+0000] {logging_mixin.py:188} INFO - {0: 'fire'}
+[2026-01-08T22:23:22.030+0000] {logging_mixin.py:188} INFO - {0: 'fire'}
+[2026-01-08T22:23:22.430+0000] {logging_mixin.py:188} INFO - {0: 'fire'}
+[2026-01-08T22:23:22.431+0000] {fire_detection_dag.py:97} INFO - NO BOXES DETECTED
+[2026-01-08T22:23:22.446+0000] {python.py:201} INFO - Done. Returned value was: None
+[2026-01-08T22:23:22.457+0000] {taskinstance.py:1138} INFO - Marking task as SUCCESS. dag_id=fire_detection_pipeline, task_id=run_yolo_inference, execution_date=20260108T222257, start_date=20260108T222310, end_date=20260108T222322
+[2026-01-08T22:23:22.512+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2026-01-08T22:23:22.537+0000] {taskinstance.py:3280} INFO - 1 downstream tasks scheduled from follow-on schedule check

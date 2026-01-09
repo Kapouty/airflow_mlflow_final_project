@@ -1,0 +1,12 @@
+mlflow==2.11.3
+boto3
+python-dotenv
+
+ultralytics
+opencv-python-headless
+Pillow
+
+apache-airflow-providers-amazon
+apache-airflow-providers-postgres
+
+psycopg2-binary
